@@ -1,1 +1,22 @@
-
+<!DOCTYPE html>
+<html>
+<head><title>LibCheese</title>
+<style>
+body{text-align:center;background:#222;color:white;font-family:sans-serif}
+#board{display:grid;grid-template-columns:repeat(8,45px);width:360px;margin:auto}
+.square{width:45px;height:45px;font-size:30px;display:flex;align-items:center;justify-content:center}
+.white{background:#f0d9b5}.black{background:#b58863}
+</style>
+</head>
+<body>
+<h1>🧀 LibCheese ♟️</h1>
+<p>Klikkaa nappulaa, sitten ruutua!</p>
+<div id="board"></div>
+<script>
+let b=[["♜","♞","♝","♛","♚","♝","♞","♜"],["♟","♟","♟","♟","♟","♟","♟","♟"],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["♙","♙","♙","♙","♙","♙","♙","♙"],["♖","♘","♗","♕","♔","♗","♘","♖"]];
+let s=null;
+function draw(){let e=document.getElementById("board");e.innerHTML="";for(let y=0;y<8;y++)for(let x=0;x<8;x++){let d=document.createElement("div");d.className="square "+((x+y)%2==0?"white":"black");d.textContent=b[y][x];d.onclick=()=>{if(s){b[y][x]=b[s[0]][s[1]];b[s[0]][s[1]]="";s=null}else if(b[y][x]!="")s=[y,x];draw()};e.appendChild(d)}}
+draw();
+</script>
+</body>
+</html>
